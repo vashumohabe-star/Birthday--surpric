@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    padding: 40px 20px;
+}
+
+.section {
+    opacity: 0;
+    transition: 1.5s;
+    margin: 60px 0;
+}
+
+.show {
+    opacity: 1;
+}
+
+h1 {
+    font-size: 30px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+img {
+    width: 85%;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 25px;
+    font-size: 16px;
+}
+
+/* typing */
+.typing {
+  border-right: 2px solid white;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgmusic" autoplay loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+<audio id="endmusic">
+<source src="sad.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<div class="section" id="s1">
+<h1 class="typing" id="text"></h1>
+</div>
+
+<div class="section">
+<p>
+I know yrr mujhe boht galti hui hai…  
+main sabke liye sorry hu.  
+But I don’t want to repeat it.
+</p>
+</div>
+
+<div class="section">
+<p>
+Yeh tumhare liye boht important din hai…  
+main bas chahta hu tum hamesha happy raho,  
+chahe mere sath ya bina mere ❤️
+</p>
+</div>
+
+<div class="section">
+<p>
+Happy Birthday 🎂✨  
+I hope yeh birthday tumhare liye boht special ho.
+</p>
+</div>
+
+<div class="section">
+<p>
+I know pichle 2-3 mahine me boht ups & downs aaye…  
+trust issues bhi hue…  
+but still… somewhere we were real 🙂
+</p>
+</div>
+
+<div class="section">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+</div>
+
+<div class="section" id="final">
+<p>
+Pyar tumse boht tha… hai… aur rahega.  
+But ab main tumhe pareshan nahi karunga.  
+
+Yeh meri taraf se last birthday wish hai…  
+aur shayad last message bhi.  
+
+Take care… hamesha khush rehna 🙂
+</p>
+
+<button onclick="playSad()">One last thing...</button>
+</div>
+
+</div>
+
+<script>
+// typing effect
+let msg = "For My Special Person 💖 (My Cutie 🥰)";
+let i = 0;
+function type() {
+    if(i < msg.length){
+        document.getElementById("text").innerHTML += msg.charAt(i);
+        i++;
+        setTimeout(type, 70);
+    }
+}
+type();
+
+// fade sections
+let sections = document.querySelectorAll(".section");
+
+function showSections() {
+    sections.forEach((sec, index) => {
+        setTimeout(() => {
+            sec.classList.add("show");
+        }, index * 2500);
+    });
+}
+window.onload = showSections;
+
+// last music
+function playSad(){
+    document.getElementById("bgmusic").pause();
+    document.getElementById("endmusic").play();
+}
+</script>
+
+</body>
+</html>
+
